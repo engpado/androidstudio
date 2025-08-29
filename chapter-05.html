@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 5 — Criando Interfaces e Lidando com Eventos</title>
+<style>
+:root{
+  --bg:#0b0f16; --card:#121826; --text:#e6edf6; --muted:#a8b3c7; --accent:#5eead4; --link:#7dd3fc;
+}
+*{box-sizing:border-box}
+body{margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6}
+a{color:var(--link); text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:1100px; margin:0 auto; padding:32px 20px}
+.header{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:24px}
+.brand{font-size:20px; font-weight:700; letter-spacing:.4px}
+.nav a{margin-right:16px; color:var(--muted)}
+.card{background:var(--card); border:1px solid #1e293b; border-radius:16px; padding:24px; box-shadow:0 10px 30px rgba(0,0,0,.2); margin-bottom:18px}
+h1,h2,h3{line-height:1.25; margin:0 0 14px}
+h1{font-size:32px}
+h2{font-size:24px; margin-top:28px}
+h3{font-size:19px; margin-top:22px}
+.index-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; margin-top:12px}
+.badge{display:inline-block; padding:3px 8px; border-radius:999px; background:#1f2a44; color:#bcd3ff; font-size:12px; margin-left:8px}
+.footer{margin-top:40px; color:var(--muted); font-size:14px}
+code, pre{background:#0f172a; color:#cbd5e1; border-radius:8px}
+pre{padding:14px; overflow:auto; border:1px solid #1e293b}
+blockquote{border-left:4px solid #334155; padding-left:12px; color:#cbd5e1}
+.hr{height:1px; background:#1e293b; margin:20px 0}
+.btn{display:inline-block; padding:10px 14px; border-radius:10px; border:1px solid #334155; background:#0f172a; color:#e6edf6}
+ul{margin:0 0 14px 22px}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">Curso de Programação Android Studio</div>
+      <div class="nav">
+        <a href="index.html">Início</a>
+      </div>
+    </div>
+    <div class="card">
+      <h1>Capítulo 5 — Criando Interfaces e Lidando com Eventos</h1>
+      
+<p>O Android é sobre <strong>experiência do usuário</strong>. Diferente de programas em modo console, aqui desenhamos telas que conversam com o usuário. O Android separa layout (XML) e código (Kotlin): o layout define aparência; o código define comportamento.</p>
+<h2>Layout básico</h2>
+<pre><code>&lt;LinearLayout ... android:orientation="vertical" android:gravity="center"&gt;
+    &lt;TextView
+        android:id="@+id/txtMensagem"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Olá, Android!"
+        android:textSize="24sp" /&gt;
+    &lt;Button
+        android:id="@+id/btnClique"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Clique aqui" /&gt;
+&lt;/LinearLayout&gt;</code></pre>
+<h2>Ligando layout e código</h2>
+<pre><code>class MainActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+        val texto = findViewById<TextView>(R.id.txtMensagem)
+        val botao = findViewById<Button>(R.id.btnClique)
+        botao.setOnClickListener {
+            texto.text = "Você clicou no botão!"
+        }
+    }
+}</code></pre>
+<p><strong>Eventos:</strong> cliques, digitação, seleção — a View dispara o evento; você registra um <em>listener</em> e reage.</p>
+<h2>Entendendo <code>R.id.btnIncrementar</code> e o fluxo do clique</h2>
+<p>A classe <code>R</code> mapeia recursos (layouts, ids, strings). O <code>android:id="@+id/btnIncrementar"</code> cria um ID; o Gradle gera <code>R.id.btnIncrementar</code>. No código, <code>findViewById(R.id.btnIncrementar)</code> encontra a View no layout carregado. Ao registrar <code>setOnClickListener</code>, o botão guarda a função a executar quando o toque ocorrer. O sistema entrega o evento à UI thread, chama seu listener, você atualiza o estado (<code>contador++</code>) e depois a UI (<code>txt.text = ...</code>); a view é redesenhada.</p>
+
+    </div>
+    <div class="footer">
+      © 2025 Curso Android — Material educacional para uso livre.
+    </div>
+  </div>
+</body>
+</html>

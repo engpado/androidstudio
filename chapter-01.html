@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 1 — Do PC ao Mobile: visão geral e mudança de mentalidade</title>
+<style>
+:root{
+  --bg:#0b0f16; --card:#121826; --text:#e6edf6; --muted:#a8b3c7; --accent:#5eead4; --link:#7dd3fc;
+}
+*{box-sizing:border-box}
+body{margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6}
+a{color:var(--link); text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:1100px; margin:0 auto; padding:32px 20px}
+.header{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:24px}
+.brand{font-size:20px; font-weight:700; letter-spacing:.4px}
+.nav a{margin-right:16px; color:var(--muted)}
+.card{background:var(--card); border:1px solid #1e293b; border-radius:16px; padding:24px; box-shadow:0 10px 30px rgba(0,0,0,.2); margin-bottom:18px}
+h1,h2,h3{line-height:1.25; margin:0 0 14px}
+h1{font-size:32px}
+h2{font-size:24px; margin-top:28px}
+h3{font-size:19px; margin-top:22px}
+.index-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; margin-top:12px}
+.badge{display:inline-block; padding:3px 8px; border-radius:999px; background:#1f2a44; color:#bcd3ff; font-size:12px; margin-left:8px}
+.footer{margin-top:40px; color:var(--muted); font-size:14px}
+code, pre{background:#0f172a; color:#cbd5e1; border-radius:8px}
+pre{padding:14px; overflow:auto; border:1px solid #1e293b}
+blockquote{border-left:4px solid #334155; padding-left:12px; color:#cbd5e1}
+.hr{height:1px; background:#1e293b; margin:20px 0}
+.btn{display:inline-block; padding:10px 14px; border-radius:10px; border:1px solid #334155; background:#0f172a; color:#e6edf6}
+ul{margin:0 0 14px 22px}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">Curso de Programação Android Studio</div>
+      <div class="nav">
+        <a href="index.html">Início</a>
+      </div>
+    </div>
+    <div class="card">
+      <h1>Capítulo 1 — Do PC ao Mobile: visão geral e mudança de mentalidade</h1>
+      
+<p>Quando passamos do mundo da programação em computadores pessoais para o ambiente de desenvolvimento Android, a primeira sensação é que estamos em terreno conhecido, mas com regras novas. Quem já programou em linguagens como C, Java, Visual Basic ou mesmo Fortran, traz consigo um bom domínio de lógica, estruturas de dados e algoritmos. Esses fundamentos continuam válidos no universo Android, mas a forma como o código é executado e como interagimos com o sistema muda bastante.</p>
+<p>Em um programa tradicional de PC, tudo começa em um ponto bem definido: a função <code>main()</code>. A partir dali, a execução segue um fluxo que o programador controla, criando janelas, manipulando dados e encerrando o programa quando desejar. Já no Android, não existe um único ponto de entrada. O sistema operacional é quem decide quando iniciar e interromper partes do aplicativo. O programador não escreve um código sequencial que começa e termina; ele escreve “respostas” a diferentes situações. Por isso, costuma-se dizer que o desenvolvimento Android é <strong>baseado em eventos</strong>. O sistema chama seu código em momentos específicos, como quando o usuário abre uma tela, gira o celular, aperta um botão ou fecha o aplicativo.</p>
+<p>O principal componente de um app Android é a <strong>Activity</strong>, que podemos imaginar como uma “janela” ou “tela” de interação com o usuário. Mas diferente de uma janela de PC, essa Activity não está sempre sob o controle do programador. O Android pode destruí-la e recriá-la conforme a necessidade de memória ou mudanças de configuração, como a rotação da tela. Por isso, o desenvolvedor precisa entender o chamado <strong>ciclo de vida</strong> da Activity: um conjunto de etapas que vão desde a criação inicial (<code>onCreate</code>) até a sua destruição (<code>onDestroy</code>). Essa noção de ciclo é uma das grandes diferenças em relação ao desenvolvimento no PC, e exige do programador a capacidade de salvar e restaurar dados de forma correta.</p>
+<p>Outro ponto importante é a <strong>interface gráfica</strong>. Enquanto em muitas linguagens de PC interface e código ficam juntos, no Android existe uma separação clara: a interface geralmente é descrita em arquivos XML (ou, mais recentemente, construída de forma declarativa com o Jetpack Compose), e o código em Kotlin ou Java manipula essa interface. Essa separação facilita a manutenção e permite que a aparência do aplicativo seja ajustada para diferentes tamanhos de tela, densidades de pixels e até idiomas, sem que seja necessário reescrever a lógica do programa.</p>
+<p>No que diz respeito ao desempenho, os aplicativos Android funcionam em um ambiente com recursos mais limitados do que um computador comum. Isso significa que operações pesadas, como acesso a banco de dados ou chamadas de rede, não devem ser feitas na chamada “main thread”, que é a responsável por manter a interface fluindo de maneira suave. Se essa thread for bloqueada, o aplicativo congela e pode até ser encerrado pelo sistema. Para lidar com tarefas mais longas, o Android oferece recursos como threads, corrotinas e gerenciadores de tarefas, que garantem que a interface do usuário continue responsiva enquanto os processos de fundo acontecem.</p>
+<p>Também há diferenças no modo como os aplicativos são instalados e executados. No PC, estamos acostumados a arquivos executáveis ou instaladores. No Android, o aplicativo é empacotado em um formato chamado APK (ou no formato mais novo, o AAB), que contém todos os recursos, código e permissões necessárias. Além disso, o sistema Android isola cada aplicativo em um espaço próprio, uma espécie de “caixa de areia” (sandbox), o que garante segurança, mas também impõe limites: se o app precisar usar a câmera, o GPS ou acessar arquivos, será necessário pedir permissão ao usuário, tanto no momento da instalação quanto, em alguns casos, durante a execução.</p>
+<p>Outro desafio é a chamada <strong>fragmentação</strong>. Ao contrário do PC, onde há menos variação no hardware, o Android está presente em milhares de dispositivos com diferentes tamanhos de tela, versões do sistema e capacidades de processamento. Isso obriga o programador a pensar desde o início em interfaces adaptáveis e em estratégias para lidar com diferentes versões do sistema operacional.</p>
+<p>Em resumo, a grande mudança ao migrar do desenvolvimento em PC para o Android é passar de um modelo <strong>linear e controlado pelo programador</strong> para um modelo <strong>reativo e controlado pelo sistema</strong>. O conhecimento prévio em programação continua extremamente útil, mas é necessário adotar uma nova mentalidade: em vez de escrever um programa que “roda do início ao fim”, você estará escrevendo trechos de código que respondem a eventos do sistema e do usuário. Entender essa diferença é o primeiro passo para criar aplicativos robustos e eficientes.</p>
+
+    </div>
+    <div class="footer">
+      © 2025 Curso Android — Material educacional para uso livre.
+    </div>
+  </div>
+</body>
+</html>

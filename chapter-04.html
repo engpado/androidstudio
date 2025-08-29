@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 4 — Ciclo de Vida das Activities</title>
+<style>
+:root{
+  --bg:#0b0f16; --card:#121826; --text:#e6edf6; --muted:#a8b3c7; --accent:#5eead4; --link:#7dd3fc;
+}
+*{box-sizing:border-box}
+body{margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6}
+a{color:var(--link); text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:1100px; margin:0 auto; padding:32px 20px}
+.header{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:24px}
+.brand{font-size:20px; font-weight:700; letter-spacing:.4px}
+.nav a{margin-right:16px; color:var(--muted)}
+.card{background:var(--card); border:1px solid #1e293b; border-radius:16px; padding:24px; box-shadow:0 10px 30px rgba(0,0,0,.2); margin-bottom:18px}
+h1,h2,h3{line-height:1.25; margin:0 0 14px}
+h1{font-size:32px}
+h2{font-size:24px; margin-top:28px}
+h3{font-size:19px; margin-top:22px}
+.index-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; margin-top:12px}
+.badge{display:inline-block; padding:3px 8px; border-radius:999px; background:#1f2a44; color:#bcd3ff; font-size:12px; margin-left:8px}
+.footer{margin-top:40px; color:var(--muted); font-size:14px}
+code, pre{background:#0f172a; color:#cbd5e1; border-radius:8px}
+pre{padding:14px; overflow:auto; border:1px solid #1e293b}
+blockquote{border-left:4px solid #334155; padding-left:12px; color:#cbd5e1}
+.hr{height:1px; background:#1e293b; margin:20px 0}
+.btn{display:inline-block; padding:10px 14px; border-radius:10px; border:1px solid #334155; background:#0f172a; color:#e6edf6}
+ul{margin:0 0 14px 22px}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">Curso de Programação Android Studio</div>
+      <div class="nav">
+        <a href="index.html">Início</a>
+      </div>
+    </div>
+    <div class="card">
+      <h1>Capítulo 4 — Ciclo de Vida das Activities</h1>
+      
+<p>Um dos pontos mais importantes para quem começa a programar em Android é entender o <strong>ciclo de vida das Activities</strong>. Essa expressão significa os momentos em que a tela principal do aplicativo (a Activity) é criada, exibida, pausada, parada e destruída. No PC, o fluxo costuma começar em <code>main()</code> e seguir linearmente; no Android, o sistema controla quando criar e destruir telas. Em vez de ditar o fluxo, reagimos aos momentos em que o sistema chama <em>callbacks</em>.</p>
+
+<h2>Exercício prático rápido (sem Logcat): “Toasts do Ciclo”</h2>
+<ol>
+<li>Crie um projeto “Empty Views Activity” (Kotlin).</li>
+<li>Adicione <em>Toasts</em> em cada callback do ciclo:</li>
+</ol>
+<pre><code>class MainActivity : AppCompatActivity() {
+
+    private fun msg(t: String) =
+        Toast.makeText(this, t, Toast.LENGTH_SHORT).show()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+        msg("onCreate")
+    }
+
+    override fun onStart() { super.onStart(); msg("onStart") }
+    override fun onResume() { super.onResume(); msg("onResume") }
+    override fun onPause() { super.onPause(); msg("onPause") }
+    override fun onStop() { super.onStop(); msg("onStop") }
+    override fun onRestart() { super.onRestart(); msg("onRestart") }
+    override fun onDestroy() { super.onDestroy(); msg("onDestroy") }
+}</code></pre>
+<p>Rode o app, minimize, retorne e gire o dispositivo. Observe a sequência e note por que <code>onCreate</code> reaparece na rotação: a Activity é recriada.</p>
+
+<h2>A sequência do ciclo em palavras simples</h2>
+<p>Abrir o app chama <code>onCreate → onStart → onResume</code> (tela visível e interativa). Ao ir para o fundo: <code>onPause → onStop</code>. Voltando: <code>onRestart → onStart → onResume</code>. Eventualmente, <code>onDestroy</code>. Em falta severa de memória, o processo pode ser encerrado sem <code>onDestroy</code>.</p>
+
+<h2>O Logcat (o “console do Android”)</h2>
+<p>O <strong>Logcat</strong> exibe mensagens do sistema e dos apps em tempo real. É ideal para “ver” o ciclo de vida sem poluir a UI. Escreva <code>Log.d(...)</code> no código e acompanhe a ordem dos eventos.</p>
+
+<h2>Exemplo com Logcat: “Raio-X do Ciclo”</h2>
+<pre><code>class MainActivity : AppCompatActivity() {
+    private val tag = "CicloDeVida"
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        Log.d(tag, "onCreate")
+        setContentView(R.layout.activity_main)
+    }
+    override fun onStart() { super.onStart(); Log.d(tag, "onStart") }
+    override fun onResume() { super.onResume(); Log.d(tag, "onResume") }
+    override fun onPause() { super.onPause(); Log.d(tag, "onPause") }
+    override fun onStop() { super.onStop(); Log.d(tag, "onStop") }
+    override fun onRestart() { super.onRestart(); Log.d(tag, "onRestart") }
+    override fun onDestroy() { super.onDestroy(); Log.d(tag, "onDestroy") }
+}</code></pre>
+
+<h2>Salvando estado na rotação</h2>
+<p>Ao girar, a Activity é recriada. Para não perder dados de UI, use:</p>
+<h3>Forma clássica: <code>onSaveInstanceState</code> / <code>Bundle</code></h3>
+<pre><code>override fun onSaveInstanceState(outState: Bundle) {
+    super.onSaveInstanceState(outState)
+    outState.putInt("contador", contador)
+}
+contador = savedInstanceState?.getInt("contador") ?: 0</code></pre>
+<h3>Forma moderna: <code>ViewModel</code></h3>
+<pre><code>class ContadorViewModel : ViewModel() { var valor = 0 }
+vm = ViewModelProvider(this)[ContadorViewModel::class.java]</code></pre>
+
+<h2>Vocabulário Kotlin do capítulo</h2>
+<ul>
+<li><strong><code>fun</code></strong>: declara função. <strong><code>override</code></strong>: reescreve método da superclasse (ex.: <code>onCreate</code>).</li>
+<li><strong><code>Bundle?</code></strong>: pacote chave-valor; <code>?</code> indica que pode ser nulo.</li>
+<li><strong><code>super.</code></strong>: chama implementação da classe mãe (garante infraestrutura base).</li>
+<li><strong><code>setContentView</code></strong>: associa a Activity a um layout XML (<code>R.layout...</code>).</li>
+<li><strong><code>Log.d(tag, msg)</code></strong>: envia mensagem de depuração ao Logcat.</li>
+<li><strong><code>lateinit var</code></strong>: variável mutável inicializada depois (útil para views).</li>
+<li><strong><code>findViewById</code></strong>: encontra uma view do layout pelo seu <code>id</code>.</li>
+<li><strong><code>ViewModel</code></strong> / <strong><code>ViewModelProvider</code></strong>: guardam estado de UI resiliente a recriações.</li>
+</ul>
+
+<h2>Boas práticas</h2>
+<ul>
+<li>Não bloqueie a <em>main thread</em>; use corrotinas/threads.</li>
+<li>Solte recursos em <code>onPause/onStop</code> e retome em <code>onResume</code>.</li>
+<li>Salve o mínimo necessário para restaurar a experiência.</li>
+<li>Use <code>ViewModel</code> para estado de tela mais complexo.</li>
+</ul>
+
+    </div>
+    <div class="footer">
+      © 2025 Curso Android — Material educacional para uso livre.
+    </div>
+  </div>
+</body>
+</html>
